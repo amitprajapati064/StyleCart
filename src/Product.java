@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class Product {
 
@@ -71,6 +73,11 @@ public class Product {
         // Validate Rating
         if (!Float.isFinite(rating) || rating < 0.0f || rating > 5.0f) {
             throw new IllegalArgumentException("Rating must be between 0 and 5.");
+        }
+
+        // Validate Stock Quantity
+        if (stockQuantity < 0) {
+            throw new IllegalArgumentException("Stock quantity cannot be negative.");
         }
 
 
@@ -169,14 +176,21 @@ public class Product {
     }
 
     // Calculate Discounted Price
-    public double getFinalPrice() {
+    public BigDecimal getFinalPrice() {
 
-        return price - (price * discount / 100.0);
+        BigDecimal originalPrice = BigDecimal.valueOf(price);
+
+        BigDecimal discountPercentage = BigDecimal.valueOf(discount);
+
+        BigDecimal discountAmount = originalPrice.multiply(discountPercentage).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+
+        return originalPrice.subtract(discountAmount).setScale(2, RoundingMode.HALF_UP);
     }
 
     //==================================================================================================================
     // Display Method
     //==================================================================================================================
+
 
     public void display() {
 
@@ -186,13 +200,15 @@ public class Product {
         System.out.println("Description  : " + description);
         System.out.println("Brand        : " + brand);
         System.out.println("Category     : " + category);
-        System.out.println("Price        : Rs. " + price);
+        System.out.println("Original Price: Rs. " + BigDecimal.valueOf(price).setScale(2, RoundingMode.HALF_UP));
+        System.out.println("Discount     : " + discount + "%");
+        System.out.println("Final Price  : Rs. " + getFinalPrice());
         System.out.println("Size         : " + size);
         System.out.println("Color        : " + color);
-        System.out.println("Discount     : " + discount + "%");
         System.out.println("Rating       : " + rating);
         System.out.println("Stock        : " + stockQuantity);
         System.out.println("In Stock     : " + isInStock());
         System.out.println("----------------------------");
     }
+
 }

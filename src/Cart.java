@@ -1,11 +1,11 @@
-
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.Scanner;
 
 public class Cart {
 
-    private ArrayList<CartItem> items;
+    private final ArrayList<CartItem> items;
 
     // Constructor
     public Cart() {
@@ -15,6 +15,12 @@ public class Cart {
     // Add Product to Cart
     public void addToCart(Product product, int quantity) {
 
+        // Validate Product
+        if (product == null) {
+            System.out.println("Invalid product.");
+            return;
+        }
+
         // Validate quantity
         if (quantity <= 0) {
             System.out.println("Invalid quantity.");
@@ -22,24 +28,28 @@ public class Cart {
         }
 
         // Check whether product already exists
-        for (CartItem item : items) {
+        CartItem existingItem = findCartItem(product.getProductId());
 
-            if (item.getProduct().getProductId().equalsIgnoreCase(product.getProductId())) {
+        if (existingItem != null) {
 
-                int updatedQuantity = item.getQuantity() + quantity;
-
-                // Check available stock
-                if (updatedQuantity > product.getStockQuantity()) {
-                    System.out.println("Insufficient stock available.");
-                    return;
-                }
-
-                // Update existing quantity
-                item.setQuantity(updatedQuantity);
-
-                System.out.println("Cart quantity updated successfully!");
+            if (quantity > Integer.MAX_VALUE - existingItem.getQuantity()) {
+                System.out.println("Quantity is too large.");
                 return;
             }
+
+            int updatedQuantity = existingItem.getQuantity() + quantity;
+
+            // Check available stock
+            if (updatedQuantity > product.getStockQuantity()) {
+                System.out.println("Insufficient stock available.");
+                return;
+            }
+
+            // Update existing quantity
+            existingItem.setQuantity(updatedQuantity);
+
+            System.out.println("Cart quantity updated successfully!");
+            return;
         }
 
         // Check stock for a new product
@@ -58,22 +68,24 @@ public class Cart {
     // Remove Product from Cart
     public void removeFromCart(String productId) {
 
-        Iterator<CartItem> iterator = items.iterator();
-
-        while (iterator.hasNext()) {
-
-            CartItem item = iterator.next();
-
-            if (item.getProduct().getProductId().equalsIgnoreCase(productId)) {
-
-                iterator.remove();
-
-                System.out.println("Product removed from cart successfully!");
-                return;
-            }
+        // Validate Product ID
+        if (productId == null || productId.isBlank()) {
+            System.out.println("Invalid Product ID.");
+            return;
         }
 
-        System.out.println("Product not found in cart.");
+        // Find product in cart
+        CartItem item = findCartItem(productId);
+
+        if (item == null) {
+            System.out.println("Product not found in cart.");
+            return;
+        }
+
+        // Remove product
+        items.remove(item);
+
+        System.out.println("Product removed from cart successfully!");
     }
 
     // View Cart
@@ -95,7 +107,7 @@ public class Cart {
             System.out.println("Product ID   : " + product.getProductId());
             System.out.println("Product Name : " + product.getProductName());
             System.out.println("Brand        : " + product.getBrand());
-            System.out.println("Price        : Rs. " + product.getPrice());
+            System.out.println("Price        : Rs. " + BigDecimal.valueOf(product.getPrice()).setScale(2, RoundingMode.HALF_UP));
             System.out.println("Discount     : " + product.getDiscount() + "%");
             System.out.println("Quantity     : " + item.getQuantity());
             System.out.println("Subtotal     : Rs. " + item.getSubtotal());
@@ -107,19 +119,38 @@ public class Cart {
     }
 
     // Calculate Cart Total
-    public double getCartTotal() {
+    public BigDecimal getCartTotal() {
 
-        double total = 0;
+        BigDecimal total = BigDecimal.ZERO;
 
         for (CartItem item : items) {
-            total += item.getSubtotal();
+            total = total.add(item.getSubtotal());
         }
 
         return total;
     }
 
+    // Find Cart Item by Product ID
+    private CartItem findCartItem(String productId) {
+
+        for (CartItem item : items) {
+
+            if (item.getProduct().getProductId().equalsIgnoreCase(productId)) {
+                return item;
+            }
+        }
+
+        return null;
+    }
+
     // Update Product Quantity
     public void updateQuantity(String productId, int newQuantity) {
+
+        // Validate Product ID
+        if (productId == null || productId.isBlank()) {
+            System.out.println("Invalid Product ID.");
+            return;
+        }
 
         // Validate quantity
         if (newQuantity <= 0) {
@@ -128,30 +159,33 @@ public class Cart {
         }
 
         // Find product in cart
-        for (CartItem item : items) {
+        CartItem item = findCartItem(productId);
 
-            if (item.getProduct().getProductId().equalsIgnoreCase(productId)) {
-
-                // Check available stock
-                if (newQuantity > item.getProduct().getStockQuantity()) {
-                    System.out.println("Insufficient stock available.");
-                    return;
-                }
-
-                // Update quantity
-                item.setQuantity(newQuantity);
-
-                System.out.println("Cart quantity updated successfully!");
-                return;
-            }
+        if (item == null) {
+            System.out.println("Product not found in cart.");
+            return;
         }
 
-        System.out.println("Product not found in cart.");
+        // Check available stock
+        if (newQuantity > item.getProduct().getStockQuantity()) {
+            System.out.println("Insufficient stock available.");
+            return;
+        }
 
+        // Update quantity
+        item.setQuantity(newQuantity);
+
+        System.out.println("Cart quantity updated successfully!");
     }
 
     // Checkout
     public void checkout(Scanner sc) {
+
+        // Validate Scanner
+        if (sc == null) {
+            System.out.println("Invalid input scanner.");
+            return;
+        }
 
         // Check whether cart is empty
         if (items.isEmpty()) {
@@ -165,40 +199,51 @@ public class Cart {
         System.out.println("\n========== ORDER CONFIRMATION ==========");
         System.out.println("Total Amount: Rs. " + getCartTotal());
 
-        System.out.print("Confirm Order? (Y/N): ");
-        String confirmation = sc.next();
+        // Validate Order Confirmation
+        String confirmation;
 
-        if (confirmation.equalsIgnoreCase("Y")) {
+        while (true) {
 
-            // Validate stock for all products first
-            for (CartItem item : items) {
+            System.out.print("Confirm Order? (Y/N): ");
+            confirmation = sc.next();
 
-                if (item.getQuantity() > item.getProduct().getStockQuantity()) {
-
-                    System.out.println("Insufficient stock for: " + item.getProduct().getProductName());
-
-                    System.out.println("Order could not be placed.");
-                    return;
-                }
+            if (confirmation.equalsIgnoreCase("Y") ||
+                    confirmation.equalsIgnoreCase("N")) {
+                break;
             }
 
-            // Deduct stock
-            for (CartItem item : items) {
-
-                item.getProduct().reduceStock(item.getQuantity());
-            }
-
-            System.out.println("\nOrder placed successfully!");
-            System.out.println("Amount Paid: Rs. " + getCartTotal());
-
-            // Clear cart after successful order
-            items.clear();
-
-            System.out.println("Shopping cart cleared.");
-
-        } else {
-
-            System.out.println("Order cancelled.");
+            System.out.println("Invalid confirmation! Please enter Y or N.");
         }
+
+        // Cancel order
+        if (confirmation.equalsIgnoreCase("N")) {
+            System.out.println("Order cancelled.");
+            return;
+        }
+
+        // Validate stock for all products first
+        for (CartItem item : items) {
+
+            if (item.getQuantity() > item.getProduct().getStockQuantity()) {
+
+                System.out.println("Insufficient stock for: " + item.getProduct().getProductName());
+
+                System.out.println("Order could not be placed.");
+                return;
+            }
+        }
+
+        // Deduct stock
+        for (CartItem item : items) {
+            item.getProduct().reduceStock(item.getQuantity());
+        }
+
+        System.out.println("\nOrder placed successfully!");
+        System.out.println("Amount Paid: Rs. " + getCartTotal());
+
+        // Clear cart after successful order
+        items.clear();
+
+        System.out.println("Shopping cart cleared.");
     }
 }

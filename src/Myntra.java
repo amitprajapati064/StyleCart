@@ -452,15 +452,7 @@ public class Myntra {
         do {
             displayCartMenu();
 
-            System.out.print("\nEnter your choice: ");
-
-            if (sc.hasNextInt()) {
-                cartChoice = sc.nextInt();
-            } else {
-                System.out.println("Invalid input! Please enter a number.");
-                sc.next();
-                cartChoice = 0;
-            }
+            cartChoice = readInt(sc, "\nEnter your choice: ");
 
             switch (cartChoice) {
 
@@ -470,29 +462,16 @@ public class Myntra {
                     System.out.print("Enter Product ID: ");
                     String productId = sc.next();
 
-                    Product selectedProduct = null;
-
-                    for (Product product : products) {
-                        if (product.getProductId().equalsIgnoreCase(productId)) {
-                            selectedProduct = product;
-                            break;
-                        }
-                    }
+                    Product selectedProduct = findProductById(productId, products);
 
                     if (selectedProduct == null) {
                         System.out.println("Product not found.");
                     } else {
                         selectedProduct.display();
 
-                        System.out.print("Enter Quantity: ");
+                        int quantity = readInt(sc, "Enter Quantity: ");
 
-                        if (sc.hasNextInt()) {
-                            int quantity = sc.nextInt();
-                            cart.addToCart(selectedProduct, quantity);
-                        } else {
-                            System.out.println("Invalid input! Please enter a valid quantity.");
-                            sc.next();
-                        }
+                        cart.addToCart(selectedProduct, quantity);
                     }
                     break;
                 }
@@ -508,6 +487,7 @@ public class Myntra {
 
                 case 3:
                     System.out.println("\n========== VIEW SHOPPING CART ==========");
+
                     cart.viewCart();
                     break;
 
@@ -517,15 +497,9 @@ public class Myntra {
                     System.out.print("Enter Product ID: ");
                     String updateId = sc.next();
 
-                    System.out.print("Enter New Quantity: ");
+                    int newQuantity = readInt(sc, "Enter New Quantity: ");
 
-                    if (sc.hasNextInt()) {
-                        int newQuantity = sc.nextInt();
-                        cart.updateQuantity(updateId, newQuantity);
-                    } else {
-                        System.out.println("Invalid input! Please enter a valid quantity.");
-                        sc.next();
-                    }
+                    cart.updateQuantity(updateId, newQuantity);
                     break;
 
                 case 5:
@@ -542,6 +516,23 @@ public class Myntra {
 
         } while (cartChoice != 6);
     }
+
+    private int readInt(Scanner sc, String prompt) {
+
+        while (true) {
+
+            System.out.print(prompt);
+
+            if (sc.hasNextInt()) {
+                return sc.nextInt();
+            }
+
+            System.out.println("Invalid input! Please enter a number.");
+            sc.next();
+        }
+    }
+
+
     Product[] createProducts(){
 
         Product[] products  ={
@@ -657,6 +648,18 @@ public class Myntra {
 
         };
         return products;
+    }
+
+    Product findProductById(String productId, Product[] products) {
+
+        for (Product product : products) {
+
+            if (product.getProductId().equalsIgnoreCase(productId)) {
+                return product;
+            }
+        }
+
+        return null;
     }
 
 }
