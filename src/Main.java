@@ -2,7 +2,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Myntra app = new Myntra();
+        StyleCart app = new StyleCart();
 
         app.start();
 

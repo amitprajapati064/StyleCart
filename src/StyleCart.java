@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Myntra {
+public class StyleCart {
 
     public void start() {
 
