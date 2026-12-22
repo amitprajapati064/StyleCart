@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 
 public class Search {
@@ -14,11 +15,15 @@ public class Search {
 
     Product[] searchByProductId(String productId) {
 
+        if (productId == null || productId.trim().isEmpty()) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
 
-            if (product.getProductId().equalsIgnoreCase(productId)) {
+            if (product.getProductId().equalsIgnoreCase(productId.trim())) {
                 result.add(product);
             }
         }
@@ -31,6 +36,10 @@ public class Search {
     //==================================================================================================================
 
     Product[] searchByBrandAndMaxPrice(Brand brand, double maxPrice) {
+
+        if (brand == null || maxPrice < 0) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -52,6 +61,10 @@ public class Search {
 
     Product[] searchByBrandAndCategory(Brand brand, Category category) {
 
+        if (brand == null || category == null) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
@@ -69,6 +82,10 @@ public class Search {
     //==================================================================================================================
 
     Product[] searchByBrandCategoryAndSize(Brand brand, Category category, Size size) {
+
+        if (brand == null || category == null || size == null) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -90,11 +107,18 @@ public class Search {
     //==================================================================================================================
 
     Product[] searchByProductName(String productName) {
+
+        if (productName == null || productName.trim().isEmpty()) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
+
+        String searchName = productName.trim().toLowerCase();
 
         for (Product product : products) {
 
-            if (product.getProductName().toLowerCase().contains(productName.toLowerCase())) {
+            if (product.getProductName().toLowerCase().contains(searchName)) {
                 result.add(product);
             }
         }
@@ -103,16 +127,24 @@ public class Search {
     }
 
     //==================================================================================================================
-    // Search by Keyword in Product Name or Description
+    // Search by Keyword in Product Name or Description or Color
     //==================================================================================================================
 
     Product[] searchByKeyword(String keyword) {
 
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
+
+        String searchKeyword = keyword.trim().toLowerCase();
 
         for (Product product : products) {
 
-            if (product.getProductName().toLowerCase().contains(keyword.toLowerCase()) || product.getDescription().toLowerCase().contains(keyword.toLowerCase()) || product.getColor().equalsIgnoreCase(keyword)) {
+            if (product.getProductName().toLowerCase().contains(searchKeyword) ||
+                    product.getDescription().toLowerCase().contains(searchKeyword) ||
+                    product.getColor().toLowerCase().contains(searchKeyword)) {
 
                 result.add(product);
             }
@@ -127,11 +159,17 @@ public class Search {
 
     Product[] searchByColor(String color) {
 
+        if (color == null || color.trim().isEmpty()) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
+
+        String searchColor = color.trim();
 
         for (Product product : products) {
 
-            if (product.getColor().equalsIgnoreCase(color)) {
+            if (product.getColor().equalsIgnoreCase(searchColor)) {
                 result.add(product);
             }
         }
@@ -144,6 +182,10 @@ public class Search {
     //==================================================================================================================
 
     Product[] searchByCategory(Category category) {
+
+        if (category == null) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -163,6 +205,10 @@ public class Search {
 
     Product[] searchByMinimumRating(float minRating) {
 
+        if (minRating < 0 || minRating > 5) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
@@ -181,12 +227,18 @@ public class Search {
 
     Product[] searchByBrandAndColor(Brand brand, String color) {
 
+        if (brand == null || color == null || color.trim().isEmpty()) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
+
+        String searchColor = color.trim();
 
         for (Product product : products) {
 
             if (product.getBrand() == brand &&
-                    product.getColor().equalsIgnoreCase(color)) {
+                    product.getColor().equalsIgnoreCase(searchColor)) {
 
                 result.add(product);
             }

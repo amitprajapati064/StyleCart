@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class CartItem {
 
@@ -41,7 +42,6 @@ public class CartItem {
     // Calculate Subtotal
     public BigDecimal getSubtotal() {
 
-        return product.getFinalPrice()
-                .multiply(BigDecimal.valueOf(quantity));
+        return product.getFinalPrice().multiply(BigDecimal.valueOf(quantity)).setScale(2, RoundingMode.HALF_UP);
     }
 }

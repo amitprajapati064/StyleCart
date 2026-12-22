@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class Myntra {
 
-    void start() {
+    public void start() {
 
         Scanner sc = new Scanner(System.in);
 
@@ -26,8 +26,7 @@ public class Myntra {
         runApplication(sc, search, filter, sort, cart, products);
     }
 
-    void runApplication(Scanner sc, Search search, Filter filter,
-                        Sort sort, Cart cart, Product[] products) {
+    void runApplication(Scanner sc, Search search, Filter filter, Sort sort, Cart cart, Product[] products) {
 
         int choice;
 
@@ -35,13 +34,7 @@ public class Myntra {
 
             displayMainMenu();
 
-            if (sc.hasNextInt()) {
-                choice = sc.nextInt();
-            } else {
-                System.out.println("Invalid input! Please enter a number.");
-                sc.next();
-                choice = 0;
-            }
+            choice = readInt(sc, "\nEnter your choice: ");
 
             switch (choice) {
 
@@ -83,8 +76,6 @@ public class Myntra {
         System.out.println("3. Sort Products");
         System.out.println("4. Shopping Cart");
         System.out.println("5. Exit");
-
-        System.out.print("\nEnter your choice: ");
     }
 
     void displaySearchMenu() {
@@ -132,8 +123,15 @@ public class Myntra {
 
     void displayProducts(Product[] products) {
 
+        if (products == null || products.length == 0) {
+            System.out.println("No products available.");
+            return;
+        }
+
         for (Product product : products) {
-            product.display();
+            if (product != null) {
+                product.display();
+            }
         }
     }
 
@@ -143,15 +141,7 @@ public class Myntra {
 
         displaySearchMenu();
 
-        System.out.print("\nEnter your choice: ");
-
-        if (sc.hasNextInt()) {
-            searchChoice = sc.nextInt();
-        } else {
-            System.out.println("Invalid input! Please enter a number.");
-            sc.next();
-            return;
-        }
+        searchChoice = readInt(sc, "\nEnter your choice: ");
 
         switch (searchChoice) {
 
@@ -239,75 +229,44 @@ public class Myntra {
 
         displayFilterMenu();
 
-        System.out.print("\nEnter your choice: ");
+        filterChoice = readInt(sc, "\nEnter your choice: ");
 
-        if (sc.hasNextInt()) {
-            filterChoice = sc.nextInt();
-        } else {
-            System.out.println("Invalid input! Please enter a number.");
-            sc.next();
-            return;
+        switch (filterChoice){
+
+            case 1: {
+                double maxPrice = readDouble(sc, "Enter Maximum Price: ");
+
+                Product[] results = filter.filter(maxPrice);
+
+                if (results.length == 0) {
+                    System.out.println("No products found within this price.");
+                } else {
+                    displayProducts(results);
+                }
+
+                break;
+            }
+        case 2: {
+            double minPrice = readDouble(sc, "Enter Minimum Price: ");
+            double maxPrice = readDouble(sc, "Enter Maximum Price: ");
+
+            if (minPrice <= maxPrice) {
+
+                Product[] results = filter.filter(minPrice, maxPrice);
+
+                if (results.length == 0) {
+                    System.out.println("No products found in this price range.");
+                } else {
+                    displayProducts(results);
+                }
+
+            } else {
+                System.out.println("Minimum price cannot be greater than maximum price.");
+            }
+            break;
         }
 
-        switch (filterChoice) {
-
-            case 1:
-                System.out.print("Enter Maximum Price: ");
-
-                if (sc.hasNextDouble()) {
-                    double maxPrice = sc.nextDouble();
-
-                    Product[] results = filter.filter(maxPrice);
-
-                    if (results.length == 0) {
-                        System.out.println("No products found within this price.");
-                    } else {
-                        displayProducts(results);
-                    }
-
-                } else {
-                    System.out.println("Invalid input! Please enter a valid price.");
-                    sc.next();
-                }
-                break;
-
-            case 2:
-                System.out.print("Enter Minimum Price: ");
-
-                if (sc.hasNextInt()) {
-                    int minPrice = sc.nextInt();
-
-                    System.out.print("Enter Maximum Price: ");
-
-                    if (sc.hasNextInt()) {
-                        int maxPrice = sc.nextInt();
-
-                        if (minPrice <= maxPrice) {
-
-                            Product[] results = filter.filter(minPrice, maxPrice);
-
-                            if (results.length == 0) {
-                                System.out.println("No products found in this price range.");
-                            } else {
-                                displayProducts(results);
-                            }
-
-                        } else {
-                            System.out.println("Minimum price cannot be greater than maximum price.");
-                        }
-
-                    } else {
-                        System.out.println("Invalid maximum price! Enter a number.");
-                        sc.next();
-                    }
-
-                } else {
-                    System.out.println("Invalid minimum price! Enter a number.");
-                    sc.next();
-                }
-                break;
-
-            case 3:
+            case 3: {
                 sc.nextLine();
 
                 System.out.print("Enter Brand: ");
@@ -328,8 +287,9 @@ public class Myntra {
                     System.out.println("Invalid Brand! Please enter a valid brand.");
                 }
                 break;
+            }
 
-            case 4:
+            case 4: {
                 sc.nextLine();
 
                 System.out.print("Enter Category: ");
@@ -350,8 +310,9 @@ public class Myntra {
                     System.out.println("Invalid Category! Please enter a valid category.");
                 }
                 break;
+            }
 
-            case 5:
+            case 5: {
                 sc.nextLine();
 
                 System.out.print("Enter Size: ");
@@ -372,8 +333,9 @@ public class Myntra {
                     System.out.println("Invalid Size! Please enter a valid size.");
                 }
                 break;
+            }
 
-            case 6:
+            case 6: {
                 sc.nextLine();
 
                 System.out.print("Enter Color: ");
@@ -387,6 +349,7 @@ public class Myntra {
                     displayProducts(results);
                 }
                 break;
+            }
 
             case 7:
                 System.out.println("Returning to Main Menu...");
@@ -405,15 +368,7 @@ public class Myntra {
         do {
             displaySortMenu();
 
-            System.out.print("Enter your choice: ");
-
-            if (sc.hasNextInt()) {
-                sortChoice = sc.nextInt();
-            } else {
-                System.out.println("Invalid input! Please enter a number.");
-                sc.next();
-                sortChoice = 0;
-            }
+            sortChoice = readInt(sc, "\nEnter your choice: ");
 
             switch (sortChoice) {
 
@@ -532,8 +487,32 @@ public class Myntra {
         }
     }
 
+    private double readDouble(Scanner sc, String prompt) {
 
-    Product[] createProducts(){
+        while (true) {
+
+            System.out.print(prompt);
+
+            if (sc.hasNextDouble()) {
+
+                double value = sc.nextDouble();
+
+                if (Double.isFinite(value)) {
+                    return value;
+                }
+
+                System.out.println("Please enter a finite number.");
+
+            } else {
+
+                System.out.println("Invalid input! Please enter a valid price.");
+                sc.next();
+            }
+        }
+    }
+
+
+    private Product[] createProducts() {
 
         Product[] products  ={
 
@@ -650,11 +629,15 @@ public class Myntra {
         return products;
     }
 
-    Product findProductById(String productId, Product[] products) {
+    private Product findProductById(String productId, Product[] products) {
+
+        if (productId == null || productId.trim().isEmpty() || products == null) {
+            return null;
+        }
 
         for (Product product : products) {
 
-            if (product.getProductId().equalsIgnoreCase(productId)) {
+            if (product != null && product.getProductId().equalsIgnoreCase(productId.trim())) {
                 return product;
             }
         }

@@ -14,6 +14,10 @@ public class Filter {
 
     Product[] filter(double maxPrice) {
 
+        if (maxPrice < 0) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
@@ -30,13 +34,18 @@ public class Filter {
     // Filter by Price Range
     //==================================================================================================================
 
-    Product[] filter(int minPrice, int maxPrice) {
+    Product[] filter(double minPrice, double maxPrice) {
+
+        if (minPrice < 0 || maxPrice < 0 || minPrice > maxPrice) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
 
             if (product.getPrice() >= minPrice && product.getPrice() <= maxPrice) {
+
                 result.add(product);
             }
         }
@@ -49,6 +58,10 @@ public class Filter {
     //==================================================================================================================
 
     Product[] filter(Brand brand, double maxPrice) {
+
+        if (brand == null || maxPrice < 0) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -67,6 +80,10 @@ public class Filter {
     //==================================================================================================================
 
     Product[] filter(Brand brand, Size size, Category category) {
+
+        if (brand == null || size == null || category == null) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -89,6 +106,10 @@ public class Filter {
 
     Product[] filter(double maxPrice, int minDiscount) {
 
+        if (maxPrice < 0 || minDiscount < 0 || minDiscount > 100) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
@@ -108,6 +129,10 @@ public class Filter {
     //==================================================================================================================
 
     Product[] filter(float minRating, int minPrice) {
+
+        if (minRating < 0 || minRating > 5 || minPrice < 0) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -147,6 +172,10 @@ public class Filter {
 
     Product[] filterByBrand(Brand brand) {
 
+        if (brand == null) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
@@ -164,6 +193,10 @@ public class Filter {
     //==================================================================================================================
 
     Product[] filterByCategory(Category category) {
+
+        if (category == null) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -183,6 +216,10 @@ public class Filter {
 
     Product[] filterBySize(Size size) {
 
+        if (size == null) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
@@ -201,11 +238,15 @@ public class Filter {
 
     Product[] filterByColor(String color) {
 
+        if (color == null || color.trim().isEmpty()) {
+            return new Product[0];
+        }
+
         ArrayList<Product> result = new ArrayList<>();
 
         for (Product product : products) {
 
-            if (product.getColor().equalsIgnoreCase(color)) {
+            if (product.getColor().equalsIgnoreCase(color.trim())) {
                 result.add(product);
             }
         }
@@ -218,6 +259,10 @@ public class Filter {
     //==================================================================================================================
 
     Product[] filterByMinimumRating(float minRating) {
+
+        if (minRating < 0 || minRating > 5) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 
@@ -236,6 +281,10 @@ public class Filter {
     //==================================================================================================================
 
     Product[] filterByMinimumDiscount(int minDiscount) {
+
+        if (minDiscount < 0 || minDiscount > 100) {
+            return new Product[0];
+        }
 
         ArrayList<Product> result = new ArrayList<>();
 

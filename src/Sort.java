@@ -1,3 +1,4 @@
+
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -8,11 +9,16 @@ public class Sort {
     public Sort(Product[] products) {
         this.products = products;
     }
+
     //==================================================================================================================
     // Sort products by price: Low to High
     //==================================================================================================================
 
     public Product[] sortByPriceLowToHigh() {
+
+        if (products == null || products.length == 0) {
+            return new Product[0];
+        }
 
         Product[] sortedProducts = Arrays.copyOf(products, products.length);
 
@@ -27,6 +33,10 @@ public class Sort {
 
     public Product[] sortByPriceHighToLow() {
 
+        if (products == null || products.length == 0) {
+            return new Product[0];
+        }
+
         Product[] sortedProducts = Arrays.copyOf(products, products.length);
 
         Arrays.sort(sortedProducts, Comparator.comparingDouble(Product::getPrice).reversed());
@@ -40,9 +50,13 @@ public class Sort {
 
     public Product[] sortByRatingHighToLow() {
 
+        if (products == null || products.length == 0) {
+            return new Product[0];
+        }
+
         Product[] sortedProducts = Arrays.copyOf(products, products.length);
 
-        Arrays.sort(sortedProducts, Comparator.comparingDouble(Product::getRating).reversed());//float widens into double
+        Arrays.sort(sortedProducts, Comparator.comparingDouble(Product::getRating).reversed());
 
         return sortedProducts;
     }
@@ -53,11 +67,14 @@ public class Sort {
 
     public Product[] sortByDiscountHighToLow() {
 
+        if (products == null || products.length == 0) {
+            return new Product[0];
+        }
+
         Product[] sortedProducts = Arrays.copyOf(products, products.length);
 
         Arrays.sort(sortedProducts, Comparator.comparingInt(Product::getDiscount).reversed());
 
         return sortedProducts;
     }
-
 }

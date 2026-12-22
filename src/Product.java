@@ -1,3 +1,4 @@
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
@@ -23,7 +24,10 @@ public class Product {
     // Constructor
     //==================================================================================================================
 
-    public Product(String productId, String productName, String description, Brand brand, Category category, double price, Size size, String color, int discount, float rating, int stockQuantity) {
+    public Product(String productId, String productName, String description,
+                   Brand brand, Category category, double price,
+                   Size size, String color, int discount,
+                   float rating, int stockQuantity) {
 
         // Validate Product ID
         if (productId == null || productId.isBlank()) {
@@ -52,7 +56,9 @@ public class Product {
 
         // Validate Price
         if (!Double.isFinite(price) || price <= 0) {
-            throw new IllegalArgumentException("Product price must be a valid positive number.");
+            throw new IllegalArgumentException(
+                    "Product price must be a valid positive number."
+            );
         }
 
         // Validate Size
@@ -67,23 +73,29 @@ public class Product {
 
         // Validate Discount
         if (discount < 0 || discount > 100) {
-            throw new IllegalArgumentException("Discount must be between 0 and 100.");
+            throw new IllegalArgumentException(
+                    "Discount must be between 0 and 100."
+            );
         }
 
         // Validate Rating
         if (!Float.isFinite(rating) || rating < 0.0f || rating > 5.0f) {
-            throw new IllegalArgumentException("Rating must be between 0 and 5.");
+            throw new IllegalArgumentException(
+                    "Rating must be between 0 and 5."
+            );
         }
 
         // Validate Stock Quantity
         if (stockQuantity < 0) {
-            throw new IllegalArgumentException("Stock quantity cannot be negative.");
+            throw new IllegalArgumentException(
+                    "Stock quantity cannot be negative."
+            );
         }
 
-
-        this.productId = productId;
-        this.productName = productName;
-        this.description = description;
+        // Initialize Product Details
+        this.productId = productId.trim();
+        this.productName = productName.trim();
+        this.description = description.trim();
 
         this.brand = brand;
         this.category = category;
@@ -92,7 +104,7 @@ public class Product {
         this.discount = discount;
 
         this.size = size;
-        this.color = color;
+        this.color = color.trim();
 
         this.rating = rating;
         this.stockQuantity = stockQuantity;
@@ -103,63 +115,55 @@ public class Product {
     //==================================================================================================================
 
     public String getProductId() {
-
         return productId;
     }
 
     public String getProductName() {
-
         return productName;
     }
 
     public String getDescription() {
-
         return description;
     }
 
     public Brand getBrand() {
-
         return brand;
     }
 
     public Category getCategory() {
-
         return category;
     }
 
     public double getPrice() {
-
         return price;
     }
 
     public Size getSize() {
-
         return size;
     }
 
     public String getColor() {
-
         return color;
     }
 
     public int getDiscount() {
-
         return discount;
     }
 
     public float getRating() {
-
         return rating;
     }
 
     public int getStockQuantity() {
-
         return stockQuantity;
     }
 
-    // Stock Availability
-    public boolean isInStock() {
+    //==================================================================================================================
+    // Stock Management
+    //==================================================================================================================
 
+    // Check Stock Availability
+    public boolean isInStock() {
         return stockQuantity > 0;
     }
 
@@ -175,40 +179,47 @@ public class Product {
         return true;
     }
 
+    //==================================================================================================================
+    // Price Calculation
+    //==================================================================================================================
+
     // Calculate Discounted Price
     public BigDecimal getFinalPrice() {
 
         BigDecimal originalPrice = BigDecimal.valueOf(price);
 
-        BigDecimal discountPercentage = BigDecimal.valueOf(discount);
+        BigDecimal remainingPercentage =
+                BigDecimal.valueOf(100L - discount);
 
-        BigDecimal discountAmount = originalPrice.multiply(discountPercentage).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
-
-        return originalPrice.subtract(discountAmount).setScale(2, RoundingMode.HALF_UP);
+        return originalPrice.multiply(remainingPercentage)
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
     }
 
     //==================================================================================================================
     // Display Method
     //==================================================================================================================
 
-
     public void display() {
 
-        System.out.println("----------------------------");
-        System.out.println("Product ID   : " + productId);
-        System.out.println("Product Name : " + productName);
-        System.out.println("Description  : " + description);
-        System.out.println("Brand        : " + brand);
-        System.out.println("Category     : " + category);
-        System.out.println("Original Price: Rs. " + BigDecimal.valueOf(price).setScale(2, RoundingMode.HALF_UP));
-        System.out.println("Discount     : " + discount + "%");
-        System.out.println("Final Price  : Rs. " + getFinalPrice());
-        System.out.println("Size         : " + size);
-        System.out.println("Color        : " + color);
-        System.out.println("Rating       : " + rating);
-        System.out.println("Stock        : " + stockQuantity);
-        System.out.println("In Stock     : " + isInStock());
-        System.out.println("----------------------------");
-    }
+        System.out.println("-------------------------------------------");
+        System.out.println("Product ID    : " + productId);
+        System.out.println("Product Name  : " + productName);
+        System.out.println("Description   : " + description);
+        System.out.println("Brand         : " + brand);
+        System.out.println("Category      : " + category);
 
+        System.out.println("Original Price: Rs. "
+                + BigDecimal.valueOf(price).setScale(2, RoundingMode.HALF_UP));
+
+        System.out.println("Discount      : " + discount + "%");
+        System.out.println("Final Price   : Rs. " + getFinalPrice());
+
+        System.out.println("Size          : " + size);
+        System.out.println("Color         : " + color);
+        System.out.println("Rating        : " + rating);
+        System.out.println("Stock         : " + stockQuantity);
+        System.out.println("In Stock      : " + isInStock());
+
+        System.out.println("-------------------------------------------");
+    }
 }
