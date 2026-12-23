@@ -1,6 +1,6 @@
-# StyleCart - Product Search & Filtering System
+# StyleCart – Product Search & Filtering System
 
-A Java-based console application inspired by StyleCart, developed to simulate essential e-commerce shopping functionalities.
+A Java-based console e-commerce application inspired by online shopping platforms, developed to simulate essential shopping functionalities.
 
 This project demonstrates Object-Oriented Programming (OOP), product management, searching, filtering, sorting, shopping cart operations, and checkout functionality using Core Java.
 
@@ -15,6 +15,12 @@ This project demonstrates Object-Oriented Programming (OOP), product management,
 - Checkout with stock validation
 - Input validation and exception handling
 
+## Application Preview
+
+### Main Menu
+
+![StyleCart Homepage](screenshots/stylecart-homepage.png)
+
 ## Technologies Used
 
 - Java
@@ -27,19 +33,24 @@ This project demonstrates Object-Oriented Programming (OOP), product management,
 ```text
 StyleCart/
 │
-├── Main.java
-├── StyleCart.java
-├── Product.java
-├── Brand.java
-├── Category.java
-├── Size.java
-├── Search.java
-├── Filter.java
-├── Sort.java
-├── Cart.java
-├── CartItem.java
+├── src/
+│   ├── Main.java
+│   ├── StyleCart.java
+│   ├── Product.java
+│   ├── Brand.java
+│   ├── Category.java
+│   ├── Size.java
+│   ├── Search.java
+│   ├── Filter.java
+│   ├── Sort.java
+│   ├── Cart.java
+│   └── CartItem.java
 │
-└── README.md
+├── screenshots/
+│   └── stylecart-homepage.png
+│
+├── README.md
+└── .gitignore
 ```
 
 ## Installation and Execution
@@ -58,18 +69,16 @@ git clone https://github.com/amitprajapati064/StyleCart.git
 ```
 
 2. Open the project in IntelliJ IDEA.
-
 3. Ensure the JDK is properly configured.
-
-4. Navigate to `Main.java`.
-
+4. Navigate to `src/Main.java`.
 5. Run the `main()` method to start the application.
 
 ## Application Menu
 
 ```text
-===== MYNTRA SHOPPING APPLICATION =====
-
+================================
+       WELCOME TO STYLECART
+================================
 1. Search Product
 2. Filter Products
 3. Sort Products
@@ -94,7 +103,7 @@ This project demonstrates the following Java concepts:
 
 ## Future Enhancements
 
-The following features can be implemented in future versions:
+The following features are planned for future versions:
 
 - User registration and login authentication
 - Wishlist functionality
@@ -103,7 +112,7 @@ The following features can be implemented in future versions:
 - Order history and tracking
 - Database integration using MySQL and JDBC
 - File handling for persistent product and cart data
-- GUI development for an improved user experience
+- Web-based frontend using Angular and CSS
 
 ## Author
 
