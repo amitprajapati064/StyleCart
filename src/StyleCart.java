@@ -68,7 +68,7 @@ public class StyleCart {
     void displayMainMenu() {
 
         System.out.println("\n================================");
-        System.out.println("       WELCOME TO MYNTRA");
+        System.out.println("       WELCOME TO STYLECART");
         System.out.println("================================");
 
         System.out.println("1. Search Product");
